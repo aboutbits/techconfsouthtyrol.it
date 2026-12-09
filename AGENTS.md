@@ -4,7 +4,7 @@ The landing page of Tech Conf South Tyrol, a possible future tech conference by 
 
 ## Commands
 
-- `npm run dev`: start the dev server on http://localhost:3000 (webpack, see below)
+- `npm run dev`: start the dev server on http://localhost:3000 (Turbopack)
 - `npm run lint`, `npm run lint:fix`: ESLint, which also checks Prettier formatting and the Tailwind class order
 - `npm run typecheck`: TypeScript without emitting
 - `npm run build`: production build; `postbuild` then writes the sitemap and `robots.txt` with next-sitemap
@@ -29,7 +29,7 @@ There are no tests. CI runs lint and typecheck, and the pre-commit hook in `.git
 - Import with relative paths; there is no path alias. Use `import type` for imports used only as types.
 - Add colors, font sizes and animations to `@theme` in `src/styles/globals.css`. The theme replaces the default colors, breakpoints, fonts and font sizes of Tailwind.
 - The Open Graph images are rendered with `next/og`, which supports inline styles and a subset of CSS only. They load the Inter files from `public/fonts`, which are copies from `@fontsource/inter`.
-- Both `dev` and `build` use webpack, not Turbopack: the Turbopack build adds an inline script that a Content Security Policy blocks, and `@next/bundle-analyzer` works only with webpack.
+- Both `dev` and `build` use Turbopack, the Next.js default. The site has no Content Security Policy, so Turbopack's inline script is fine. Switch to webpack (`--webpack`) only when a CSP blocks that script or `@next/bundle-analyzer` is needed.
 - `next-env.d.ts`, the sitemap files and `public/robots.txt` are generated and ignored by Git.
 
 <!-- BEGIN:nextjs-agent-rules -->
