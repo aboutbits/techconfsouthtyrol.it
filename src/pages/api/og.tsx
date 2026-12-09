@@ -1,5 +1,4 @@
-import { ImageResponse } from '@vercel/og'
-import { NextRequest } from 'next/server'
+import { ImageResponse } from 'next/og'
 import {
   OgFrame,
   OgPill,
@@ -8,16 +7,16 @@ import {
   ogSize,
 } from '../../components/og/OgLayout'
 import { site } from '../../data/site'
-
-export const config = {
-  runtime: 'edge',
-}
+import type { NextApiRequest, NextApiResponse } from 'next'
 
 /**
  * The general Open Graph image of the site.
  */
-export default async function handler(request: NextRequest) {
-  return new ImageResponse(
+export default async function handler(
+  request: NextApiRequest,
+  response: NextApiResponse,
+) {
+  const image = new ImageResponse(
     <OgFrame>
       <OgPill>Conference</OgPill>
       <div
@@ -65,7 +64,25 @@ export default async function handler(request: NextRequest) {
     </OgFrame>,
     {
       ...ogSize,
-      fonts: await loadOgFonts(request),
+      fonts: await loadOgFonts(requestOrigin(request)),
     },
   )
+
+  response.status(image.status)
+  image.headers.forEach((value, key) => {
+    response.setHeader(key, value)
+  })
+  response.send(Buffer.from(await image.arrayBuffer()))
+}
+
+/**
+ * The origin of the request, which also serves the font files.
+ */
+function requestOrigin(request: NextApiRequest) {
+  const forwardedProto = request.headers['x-forwarded-proto']
+  const protocol =
+    (Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto)
+      ?.split(',')[0]
+      ?.trim() ?? 'http'
+  return `${protocol}://${request.headers.host ?? 'localhost'}`
 }
