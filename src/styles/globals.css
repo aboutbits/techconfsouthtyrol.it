@@ -22,7 +22,6 @@
   --color-sky: #a0d4e0;
 
   --font-*: initial;
-  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
 
   --text-*: initial;
   --text-display: clamp(3.5rem, 11vw, 9rem);
@@ -69,6 +68,12 @@
       translate: 30% 0;
     }
   }
+}
+
+/* Inline, so that font-sans uses var(--font-inter) directly: next/font sets
+   --font-inter on the wrapper div in src/pages/_app.tsx, not on :root */
+@theme inline {
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 /* The soft pastel gradient of the flyer */
