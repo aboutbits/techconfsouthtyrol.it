@@ -1,8 +1,8 @@
-import { ReactNode } from 'react'
 import { bracePath } from '../shared/Brace'
+import type { ReactNode } from 'react'
 
 // The layout of the Open Graph images. The images are rendered with
-// @vercel/og, which supports inline styles and a subset of CSS only.
+// next/og, which supports inline styles and a subset of CSS only.
 
 export const ogSize = {
   width: 1200,
@@ -47,8 +47,7 @@ const braceImage = svgDataUri(`
  * Loads the Inter font in the weights that the images use.
  * The font files in public/fonts are copies from @fontsource/inter.
  */
-export async function loadOgFonts(request: Request) {
-  const origin = new URL(request.url).origin
+export async function loadOgFonts(origin: string) {
   const load = (file: string) =>
     fetch(`${origin}/fonts/${file}`).then((response) => {
       if (!response.ok) {

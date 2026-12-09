@@ -1,9 +1,6 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   env: {
     APP_VERSION: process.env.APP_VERSION ?? 'xxx',
     PLAUSIBLE_DOMAIN: process.env.PLAUSIBLE_DOMAIN,
