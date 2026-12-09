@@ -1,6 +1,6 @@
 # Tech Conf South Tyrol
 
-The landing page of Tech Conf South Tyrol, a possible future tech conference by the community behind Tech Talks South Tyrol. A static Next.js site (Pages Router) with React, TypeScript and Tailwind CSS 4, deployed on Vercel. See `readme.md` for the setup.
+The landing page of Tech Conf South Tyrol, a possible future tech conference by the community behind Tech Talks South Tyrol. A Next.js site (Pages Router) with React, TypeScript and Tailwind CSS 4, deployed on Vercel. The pages are static, but the Open Graph image route `api/og` runs on Node.js, so the site cannot be a static export. See `readme.md` for the setup.
 
 ## Commands
 
